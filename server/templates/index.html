@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DLP Monitor</title>
+    <meta http-equiv="refresh" content="10">
+    <style>
+        body { font-family: 'Courier New', monospace; background: #0d0d0d; color: #ddd; padding: 30px; }
+        h1 { color: #4CAF50; border-bottom: 2px solid #333; padding-bottom: 10px; }
+        .stats { display: flex; gap: 15px; margin: 20px 0; }
+        .stat-box { background: #1a1a1a; border: 1px solid #333; padding: 12px 20px; border-radius: 6px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #2a2a2a; }
+        th { background: #1a1a1a; color: #888; text-transform: uppercase; font-size: 12px; }
+        tr:hover { background: #161616; }
+        .badge { padding: 3px 10px; border-radius: 12px; font-size: 11px; font-weight: bold; }
+        .critical { background: #3a0000; color: #ff5555; }
+        .high { background: #3a1e00; color: #ffaa33; }
+        .medium { background: #3a3300; color: #ffdd55; }
+        .low { background: #0a3a0a; color: #77dd77; }
+    </style>
+</head>
+<body>
+    <h1>🛡️ DLP Monitor</h1>
+    <div class="stats">
+        <div class="stat-box">Total detections: {{ detections|length }}</div>
+    </div>
+    <table>
+        <tr>
+            <th>Time</th><th>Hostname</th><th>IP</th><th>User</th>
+            <th>Risk</th><th>Type</th><th>Match</th>
+        </tr>
+        {% for row in detections %}
+        <tr>
+            <td>{{ row[1][:19] }}</td><td>{{ row[2] }}</td><td>{{ row[3] }}</td>
+            <td>{{ row[5] }}</td>
+            <td><span class="badge {{ row[7] }}">{{ row[7] }}</span></td>
+            <td>{{ row[8] }}</td><td>{{ row[9][:60] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
